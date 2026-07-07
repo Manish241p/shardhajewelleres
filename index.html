@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shree Shraddha Jewellers - Rajkot's premier destination for exquisite gold, silver & diamond jewellery. Handcrafted designs with authenticity guarantee.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Shree Shraddha Jewellers">
+  <meta name="keywords" content="jewellery, gold, silver, diamond, Rajkot, Gujarat, handcrafted, Shree Shraddha Jewellers">
+  <title>Shree Shraddha Jewellers | Premium Jewellery Shop in Rajkot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #d4af37;
+      --gold-dark: #b08f2a;
+      --gold-light: #f5e6a3;
+      --black: #1a1a1a;
+      --white: #ffffff;
+      --gray-light: #f9f9f7;
+      --gray: #2c2c2c;
+      --gray-text: #4a4a4a;
+      --shadow: 0 10px 40px rgba(0,0,0,0.08);
+      --shadow-lg: 0 25px 50px rgba(0,0,0,0.12);
+      --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--gray-text);
+      background: var(--white);
+      overflow-x: hidden;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    /* Image Protection */
+    img {
+      -webkit-user-drag: none;
+      -khtml-user-drag: none;
+      -moz-user-drag: none;
+      -o-user-drag: none;
+      user-drag: none;
+      pointer-events: none;
+    }
+
+    /* Loader */
+    .loader {
+      position: fixed;
+      inset: 0;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+      transition: opacity 0.6s ease;
+    }
+
+    .loader.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .loader-inner {
+      width: 80px;
+      height: 80px;
+      border: 3px solid transparent;
+      border-top: 3px solid var(--gold);
+      border-right: 3px solid var(--gold-dark);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      position: relative;
+    }
+
+    .loader-inner::after {
+      content: '✦';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.5rem;
+      color: var(--gold);
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Container */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      color: var(--black);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-subtitle {
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--gold);
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      margin-bottom: 1rem;
+    }
+
+    .section-divider {
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+      margin: 1.5rem auto;
+      position: relative;
+    }
+
+    .section-divider::before,
+    .section-divider::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    }
+
+    .section-divider::before { left: -15px; }
+    .section-divider::after { right: -15px; }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1.5rem 0;
+      transition: var(--transition);
+      background: transparent;
+    }
+
+    .navbar.scrolled {
+      background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(20px);
+      padding: 0.8rem 0;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-icon {
+      font-size: 2rem;
+      color: var(--gold-dark);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--black);
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      position: relative;
+      padding: 0.5rem 0;
+      transition: var(--transition);
+    }
+
+    .nav-links a::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-dark);
+    }
+
+    .nav-links a:hover::before {
+      width: 100%;
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--white) !important;
+      padding: 0.6rem 1.8rem !important;
+      border-radius: 50px;
+      font-weight: 600 !important;
+      box-shadow: 0 8px 25px rgba(212,175,55,0.25);
+      transition: var(--transition);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 35px rgba(212,175,55,0.35);
+    }
+
+    .mobile-toggle {
+      display: none;
+      font-size: 1.5rem;
+      color: var(--black);
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, var(--gray-light) 0%, #fff8e7 100%);
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+
+    .hero-bg-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 30%, rgba(212,175,55,0.07) 1px, transparent 1px),
+                        radial-gradient(circle at 80% 70%, rgba(212,175,55,0.05) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-text {
+      animation: slideInUp 1s ease-out;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--white);
+      color: var(--gold);
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      margin-bottom: 1.5rem;
+      line-height: 1.1;
+    }
+
+    .hero-title span {
+      color: var(--gold);
+      position: relative;
+    }
+
+    .hero-description {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      color: var(--gray-text);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--gray-text);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--white);
+      box-shadow: 0 10px 30px rgba(212,175,55,0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(212,175,55,0.4);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--black);
+      border: 2px solid var(--gold);
+    }
+
+    .btn-secondary:hover {
+      background: var(--gold);
+      color: var(--white);
+      transform: translateY(-3px);
+    }
+
+    .hero-image {
+      position: relative;
+      animation: slideInRight 1s ease-out;
+    }
+
+    .hero-image-wrapper {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-image-wrapper::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 3px solid var(--gold);
+      border-radius: 20px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-image-badge {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background: var(--white);
+      padding: 1rem 1.5rem;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      z-index: 3;
+    }
+
+    .hero-image-badge .rating {
+      color: var(--gold);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .hero-image-badge .reviews {
+      font-size: 0.75rem;
+      color: var(--gray-text);
+    }
+
+    /* About */
+    .about {
+      padding: 8rem 0;
+      background: var(--white);
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-image {
+      position: relative;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 450px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .about-image::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: -20px;
+      width: 100%;
+      height: 100%;
+      border: 3px solid var(--gold);
+      border-radius: 20px;
+      z-index: -1;
+    }
+
+    .about-text h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+      color: var(--gray-text);
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .feature-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 1.2rem;
+    }
+
+    .feature-text h4 {
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .feature-text p {
+      font-size: 0.85rem;
+      margin: 0;
+    }
+
+    /* Collections */
+    .collections {
+      padding: 8rem 0;
+      background: var(--gray-light);
+    }
+
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .collection-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .collection-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .collection-image {
+      position: relative;
+      height: 300px;
+      overflow: hidden;
+    }
+
+    .collection-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .collection-card:hover .collection-image img {
+      transform: scale(1.1);
+    }
+
+    .collection-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .collection-card:hover .collection-overlay {
+      opacity: 1;
+    }
+
+    .collection-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: var(--gold);
+      color: var(--white);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .collection-content {
+      padding: 1.5rem;
+    }
+
+    .collection-content h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .collection-content p {
+      font-size: 0.9rem;
+      color: var(--gray-text);
+      margin-bottom: 1rem;
+    }
+
+    .collection-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    /* Services */
+    .services {
+      padding: 8rem 0;
+      background: var(--white);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .service-card {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      border-radius: 20px;
+      background: var(--gray-light);
+      transition: var(--transition);
+      border: 2px solid transparent;
+    }
+
+    .service-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .service-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 2rem;
+      color: var(--white);
+    }
+
+    .service-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--gray-text);
+      line-height: 1.6;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      padding: 8rem 0;
+      background: linear-gradient(135deg, var(--gray-light) 0%, #fff8e7 100%);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .testimonial-stars {
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-text {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--gray-text);
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .author-avatar {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .author-info h4 {
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .author-info p {
+      font-size: 0.8rem;
+      color: var(--gray-text);
+    }
+
+    /* Contact */
+    .contact {
+      padding: 8rem 0;
+      background: var(--white);
+    }
+
+    .contact-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+    }
+
+    .contact-info h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-info p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      color: var(--gray-text);
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .contact-text h4 {
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .contact-text p {
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .map-container {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      height: 400px;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--black);
+      color: var(--white);
+      padding: 5rem 0 2rem;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand .logo {
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: #aaa;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .footer-social a {
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      transition: var(--transition);
+    }
+
+    .footer-social a:hover {
+      background: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .footer-column h3 {
+      color: var(--white);
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-column ul li a {
+      color: #aaa;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .footer-column ul li a:hover {
+      color: var(--gold);
+      padding-left: 5px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 2rem;
+      text-align: center;
+    }
+
+    .footer-bottom p {
+      font-size: 0.85rem;
+      color: #aaa;
+    }
+
+    /* Animations */
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-content,
+      .about-content,
+      .contact-content {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .collections-grid,
+      .services-grid,
+      .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        flex-direction: column;
+        padding: 2rem;
+        gap: 1.5rem;
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      .hero-stats {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .collections-grid,
+      .services-grid,
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+
+      .about-features {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Watermark Protection */
+    .watermark {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(0,0,0,0.7);
+      color: var(--white);
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      font-size: 0.75rem;
+      z-index: 9999;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Loader -->
+  <div class="loader">
+    <div class="loader-inner"></div>
+  </div>
+
+  <!-- Watermark -->
+  <div class="watermark">© Shree Shraddha Jewellers</div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-wrapper">
+        <a href="#" class="logo">
+          <i class="fas fa-gem logo-icon"></i>
+          Shree Shraddha
+        </a>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="tel:+919909980311" class="nav-cta">Call Now</a></li>
+        </ul>
+        <div class="mobile-toggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-bg-pattern"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <span class="hero-badge">✨ Trusted Since Years</span>
+          <h1 class="hero-title">Exquisite <span>Jewellery</span> Crafted for Elegance</h1>
+          <p class="hero-description">Discover our stunning collection of handcrafted gold, silver, and diamond jewellery. Each piece tells a story of timeless beauty and exceptional craftsmanship.</p>
+          <div class="hero-stats">
+            <div class="stat">
+              <div class="stat-number">500+</div>
+              <div class="stat-label">Happy Customers</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">1000+</div>
+              <div class="stat-label">Unique Designs</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">100%</div>
+              <div class="stat-label">Certified Pure</div>
+            </div>
+          </div>
+          <div class="hero-buttons">
+            <a href="#collections" class="btn btn-primary">
+              <i class="fas fa-eye"></i> View Collection
+            </a>
+            <a href="tel:+919909980311" class="btn btn-secondary">
+              <i class="fas fa-phone"></i> Call Now
+            </a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <div class="hero-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&h=1000&fit=crop" alt="Luxury Jewellery" />
+            <div class="hero-image-badge">
+              <div class="rating">⭐ 4.0</div>
+              <div class="reviews">2 Reviews</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-content">
+        <div class="about-image fade-in">
+          <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=800&h=600&fit=crop" alt="Jewellery Craftsmanship" />
+        </div>
+        <div class="about-text fade-in">
+          <span class="section-subtitle">Our Story</span>
+          <h2>Legacy of Trust & Excellence</h2>
+          <p>Shree Shraddha Jewellers has been Rajkot's most trusted name in fine jewellery. We combine traditional craftsmanship with contemporary designs to create pieces that are both timeless and modern.</p>
+          <p>Every jewellery piece in our collection is carefully crafted by skilled artisans using only the finest materials. We ensure complete transparency and provide authenticity certificates with every purchase.</p>
+          <div class="about-features">
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fas fa-certificate"></i></div>
+              <div class="feature-text">
+                <h4>Certified Pure</h4>
+                <p>BIS Hallmarked</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fas fa-hand-holding-usd"></i></div>
+              <div class="feature-text">
+                <h4>Best Prices</h4>
+                <p>Competitive Rates</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fas fa-tools"></i></div>
+              <div class="feature-text">
+                <h4>Custom Design</h4>
+                <p>Made to Order</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fas fa-undo"></i></div>
+              <div class="feature-text">
+                <h4>Easy Exchange</h4>
+                <p>Hassle-Free</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collections Section -->
+  <section class="collections" id="collections">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-subtitle">Our Collection</span>
+        <h2 class="section-title">Exquisite Jewellery Designs</h2>
+        <div class="section-divider"></div>
+        <p>Explore our handcrafted collection of gold, silver, and diamond jewellery</p>
+      </div>
+      <div class="collections-grid">
+        <div class="collection-card fade-in">
+          <div class="collection-image">
+            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&h=400&fit=crop" alt="Gold Necklace" />
+            <div class="collection-overlay"></div>
+            <span class="collection-badge">Bestseller</span>
+          </div>
+          <div class="collection-content">
+            <h3>Gold Necklaces</h3>
+            <p>Elegant designs for every occasion</p>
+            <div class="collection-price">Starting ₹25,000</div>
+          </div>
+        </div>
+        <div class="collection-card fade-in">
+          <div class="collection-image">
+            <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&h=400&fit=crop" alt="Diamond Rings" />
+            <div class="collection-overlay"></div>
+            <span class="collection-badge">Premium</span>
+          </div>
+          <div class="collection-content">
+            <h3>Diamond Rings</h3>
+            <p>Sparkling brilliance on your fingers</p>
+            <div class="collection-price">Starting ₹15,000</div>
+          </div>
+        </div>
+        <div class="collection-card fade-in">
+          <div class="collection-image">
+            <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&h=400&fit=crop" alt="Silver Bangles" />
+            <div class="collection-overlay"></div>
+            <span class="collection-badge">New</span>
+          </div>
+          <div class="collection-content">
+            <h3>Silver Bangles</h3>
+            <p>Traditional & modern patterns</p>
+            <div class="collection-price">Starting ₹3,000</div>
+          </div>
+        </div>
+        <div class="collection-card fade-in">
+          <div class="collection-image">
+            <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=600&h=400&fit=crop" alt="Gold Earrings" />
+            <div class="collection-overlay"></div>
+            <span class="collection-badge">Trending</span>
+          </div>
+          <div class="collection-content">
+            <h3>Gold Earrings</h3>
+            <p>From classic to contemporary</p>
+            <div class="collection-price">Starting ₹8,000</div>
+          </div>
+        </div>
+        <div class="collection-card fade-in">
+          <div class="collection-image">
+            <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=600&h=400&fit=crop" alt="Diamond Pendants" />
+            <div class="collection-overlay"></div>
+            <span class="collection-badge">Exclusive</span>
+          </div>
+          <div class="collection-content">
+            <h3>Diamond Pendants</h3>
+            <p>Elegant statements of love</p>
+            <div class="collection-price">Starting ₹20,000</div>
+          </div>
+        </div>
+        <div class="collection-card fade-in">
+          <div class="collection-image">
+            <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=600&h=400&fit=crop" alt="Bridal Sets" />
+            <div class="collection-overlay"></div>
+            <span class="collection-badge">Bridal</span>
+          </div>
+          <div class="collection-content">
+            <h3>Bridal Sets</h3>
+            <p>Complete your wedding look</p>
+            <div class="collection-price">Starting ₹50,000</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-subtitle">What We Offer</span>
+        <h2 class="section-title">Our Premium Services</h2>
+        <div class="section-divider"></div>
+        <p>Experience world-class jewellery services tailored to your needs</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card fade-in">
+          <div class="service-icon"><i class="fas fa-certificate"></i></div>
+          <h3>Certified Jewellery</h3>
+          <p>All our pieces come with BIS hallmark certification ensuring purity and authenticity</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon"><i class="fas fa-pencil-ruler"></i></div>
+          <h3>Custom Design</h3>
+          <p>Get your dream jewellery designed by our expert artisans made just for you</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon"><i class="fas fa-sync-alt"></i></div>
+          <h3>Exchange Policy</h3>
+          <p>Hassle-free exchange options available on all jewellery purchases</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon"><i class="fas fa-shipping-fast"></i></div>
+          <h3>Home Delivery</h3>
+          <p>Safe and secure delivery right to your doorstep across Rajkot</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-subtitle">Testimonials</span>
+        <h2 class="section-title">What Our Customers Say</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">"Amazing collection and very reasonable prices. The staff is very helpful and the quality is excellent. Highly recommended!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">P</div>
+            <div class="author-info">
+              <h4>Priya Patel</h4>
+              <p>Rajkot</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star-half-alt"></i>
+          </div>
+          <p class="testimonial-text">"I bought my wedding jewellery from here. The designs are unique and the craftsmanship is outstanding. Very satisfied!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">R</div>
+            <div class="author-info">
+              <h4>Rahul Sharma</h4>
+              <p>Rajkot</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">"Best jewellery shop in Rajkot! Great variety, genuine prices, and excellent customer service. Will definitely come back."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">S</div>
+            <div class="author-info">
+              <h4>Sneha Joshi</h4>
+              <p>Rajkot</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-content">
+        <div class="contact-info fade-in">
+          <span class="section-subtitle">Get In Touch</span>
+          <h2>Visit Our Showroom</h2>
+          <p>Experience our exquisite collection in person. We're conveniently located at University Road, Indira Circle, Rajkot. Walk in anytime during our working hours.</p>
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div class="contact-text">
+                <h4>Address</h4>
+                <p>Business Corner, University Rd, Indira Circle, Jala Ram Nagar, Rajkot, Gujarat 360007</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-phone"></i></div>
+              <div class="contact-text">
+                <h4>Phone</h4>
+                <p>+91 99099 80311</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-clock"></i></div>
+              <div class="contact-text">
+                <h4>Working Hours</h4>
+                <p>Mon–Sat: 10:00 AM – 1:30 PM, 4:30 – 9:00 PM<br>Sunday: Closed</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-star"></i></div>
+              <div class="contact-text">
+                <h4>Rating</h4>
+                <p>⭐ 4.0 (2 Reviews)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="map-container fade-in">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3691.23456789!2d70.7716!3d22.2885!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCsDE3JzE4LjYiTiA3MMKwNDYnMTcuOCJF!5e0!3m2!1sen!2sin!4v1234567890" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <i class="fas fa-gem logo-icon"></i>
+            Shree Shraddha
+          </a>
+          <p>Rajkot's most trusted jewellery destination for exquisite gold, silver, and diamond jewellery. Crafted with love, designed for elegance.</p>
+          <div class="footer-social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#collections">Collections</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Collections</h3>
+          <ul>
+            <li><a href="#">Gold Jewellery</a></li>
+            <li><a href="#">Silver Jewellery</a></li>
+            <li><a href="#">Diamond Jewellery</a></li>
+            <li><a href="#">Bridal Collection</a></li>
+            <li><a href="#">New Arrivals</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Contact Info</h3>
+          <ul>
+            <li><a href="tel:+919909980311">+91 99099 80311</a></li>
+            <li><a href="#">University Road, Rajkot</a></li>
+            <li><a href="#">Mon–Sat: 10 AM – 9 PM</a></li>
+            <li><a href="#">Sunday: Closed</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Shree Shraddha Jewellers. All Rights Reserved. | Designed with ❤️ in Rajkot</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Loader
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.querySelector('.loader').classList.add('hidden');
+      }, 1000);
+    });
+
+    // Navbar Scroll
+    window.addEventListener('scroll', () => {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 100) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile Menu Toggle
+    document.querySelector('.mobile-toggle').addEventListener('click', () => {
+      document.querySelector('.nav-links').classList.toggle('active');
+    });
+
+    // Smooth Scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+          document.querySelector('.nav-links').classList.remove('active');
+        }
+      });
+    });
+
+    // Fade In Animation
+    const fadeElements = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    fadeElements.forEach(el => observer.observe(el));
+
+    // Disable Right Click
+    document.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+    });
+
+    // Disable Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && (e.key === 'u' || e.key === 's' || e.key === 'c' || e.key === 'p')) {
+        e.preventDefault();
+      }
+      if (e.key === 'F12') {
+        e.preventDefault();
+      }
+    });
+
+    // Image Protection
+    document.addEventListener('dragstart', (e) => {
+      e.preventDefault();
+    });
+  </script>
+</body>
+</html>
